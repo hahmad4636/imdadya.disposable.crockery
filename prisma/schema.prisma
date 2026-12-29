@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum PricingTier {
+  RETAIL
+  WHOLESALE
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+  BANK_TRANSFER
+  JAZZCASH
+  EASYPAISA
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  supabaseId   String?  @unique
+  email        String   @unique
+  name         String
+  phone        String?
+  businessName String?
+  city         String?
+  address      String?
+  role         UserRole @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders    Order[]
+  cartItems CartItem[]
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  name        String
+  description String
+  imageUrl    String
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id                  String   @id @default(uuid())
+  sku                 String   @unique
+  slug                String   @unique
+  name                String
+  description         String
+  imageUrl            String
+  material            String
+  size                String
+  retailPrice         Int
+  retailUnit          String
+  wholesalePrice      Int
+  wholesaleUnit       String
+  wholesaleMinCartons Int      @default(2)
+  stockQty            Int      @default(0)
+  lowStockThreshold   Int      @default(25)
+  badge               String?
+  isFeatured          Boolean  @default(false)
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  categoryId String
+  category   Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+  stockLogs  StockLog[]
+}
+
+model CartItem {
+  id        String      @id @default(uuid())
+  tier      PricingTier @default(RETAIL)
+  quantity  Int         @default(1)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId, tier])
+}
+
+model Order {
+  id              String        @id @default(uuid())
+  orderNumber     String        @unique
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  businessName    String?
+  city            String
+  shippingAddress String
+  notes           String?
+  status          OrderStatus   @default(PENDING)
+  paymentMethod   PaymentMethod @default(COD)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  subtotal        Int
+  deliveryFee     Int           @default(0)
+  discount        Int           @default(0)
+  totalAmount     Int
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  userId  String?
+  user    User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items   OrderItem[]
+  invoice Invoice?
+}
+
+model OrderItem {
+  id        String      @id @default(uuid())
+  sku       String
+  name      String
+  tier      PricingTier
+  unitLabel String
+  unitPrice Int
+  quantity  Int
+  lineTotal Int
+
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
+
+model Invoice {
+  id            String        @id @default(uuid())
+  invoiceNumber String        @unique
+  issuedAt      DateTime      @default(now())
+  dueDate       DateTime?
+  subtotal      Int
+  deliveryFee   Int
+  discount      Int
+  taxAmount     Int           @default(0)
+  grandTotal    Int
+  paymentStatus PaymentStatus @default(UNPAID)
+  notes         String?
+
+  orderId String @unique
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model StockLog {
+  id          String   @id @default(uuid())
+  changeQty   Int
+  previousQty Int
+  newQty      Int
+  reason      String
+  createdAt   DateTime @default(now())
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette */
+  --primary: #14532d;
+  --on-primary: #ffffff;
+  --primary-container: #dcfce7;
+  --on-primary-container: #052e16;
+  --secondary: #c2410c;
+  --on-secondary: #ffffff;
+  --secondary-container: #ffedd5;
+  --on-secondary-container: #7c2d12;
+  --accent: #ea580c;
+  --on-accent: #212121;
+  --whatsapp: #15803d;
+  --on-whatsapp: #ffffff;
+
+  /* Semantic Status */
+  --success: #15803d;
+  --on-success: #ffffff;
+  --warning: #b45309;
+  --on-warning: #ffffff;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+
+  /* Surfaces & Neutrals */
+  --background: #ffffff;
+  --on-background: #111827;
+  --surface: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f9fafb;
+  --surface-container: #f3f4f6;
+  --surface-container-high: #e5e7eb;
+  --on-surface: #111827;
+  --on-surface-variant: #4b5563;
+  --outline: #6b7280;
+  --outline-variant: #e5e7eb;
+}
+
+@theme inline {
+  /* Brand Colors */
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-whatsapp: var(--whatsapp);
+  --color-on-whatsapp: var(--on-whatsapp);
+
+  /* Status Colors */
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+
+  /* Surface & Text Colors */
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-container-lowest);
+  --color-surface-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-container-high);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  /* Typography */
+  --font-display: var(--font-afacad-flux), "Afacad Flux", system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  --font-mono: var(--font-spline-sans-mono), "Spline Sans Mono", ui-monospace, monospace;
+
+  /* Spacing scale extensions */
+  --spacing-section: 3rem;
+  --spacing-page-margin: 1.5rem;
+
+  /* Corner Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Subtle ambient elevation */
+  --shadow-card-hover: 0 8px 24px -12px rgba(17, 24, 39, 0.14), 0 2px 6px -2px rgba(17, 24, 39, 0.06);
+  --shadow-header: 0 4px 16px -8px rgba(17, 24, 39, 0.1);
+  --shadow-floating: 0 12px 28px -8px rgba(20, 83, 45, 0.28);
+
+  /* Motion */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--on-background);
+  font-family: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-afacad-flux), "Afacad Flux", system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-spline-sans-mono), "Spline Sans Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
