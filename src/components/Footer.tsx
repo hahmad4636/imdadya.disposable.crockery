@@ -136,7 +136,15 @@ export default function Footer() {
           <p>
             © 2026 Imdadiya Center Disposable Crockery. All rights reserved.
           </p>
-          <p className="font-mono-tabular">Prices displayed in PKR</p>
+          <div className="flex items-center gap-4">
+            <span className="font-mono-tabular">Prices displayed in PKR</span>
+            <Link
+              href="/admin/login"
+              className="text-outline hover:text-primary font-medium transition-colors"
+            >
+              Owner Login
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

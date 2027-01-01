@@ -3,6 +3,7 @@ import { z } from "zod";
 import { PaymentMethod, PricingTier } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { isDatabaseConfigured } from "@/lib/db-status";
+import { requireAuthorizedOwner } from "@/lib/auth/owner";
 import { SEED_ORDERS } from "@/data/seed";
 import { FREE_DELIVERY_THRESHOLD } from "@/lib/format";
 
@@ -44,6 +45,9 @@ function toDbPaymentMethod(m: string): PaymentMethod {
 }
 
 export async function GET() {
+  const { errorResponse } = await requireAuthorizedOwner();
+  if (errorResponse) return errorResponse;
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ mode: "demo", orders: SEED_ORDERS });
   }

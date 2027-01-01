@@ -2,11 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { isDatabaseConfigured } from "@/lib/db-status";
+import { requireAuthorizedOwner } from "@/lib/auth/owner";
 import { FEATURED_PRODUCTS } from "@/data/catalog";
 
 const createProductSchema = z.object({
   sku: z.string().min(2).max(40),
   name: z.string().min(2).max(160),
+  description: z.string().max(1000).optional(),
   category: z.string().min(2),
   categoryLabel: z.string().min(2).optional(),
   image: z.string().min(1).default("/images/disposable-plates.jpg"),
@@ -64,6 +66,7 @@ export async function GET(req: NextRequest) {
       id: p.id,
       sku: p.sku,
       name: p.name,
+      description: p.description,
       category: p.category.slug,
       categoryLabel: p.category.name,
       image: p.imageUrl,
@@ -88,6 +91,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const { errorResponse } = await requireAuthorizedOwner();
+  if (errorResponse) return errorResponse;
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
       { error: "Database not configured. Add DATABASE_URL to .env first." },
@@ -117,7 +123,8 @@ export async function POST(req: NextRequest) {
         sku: d.sku.toUpperCase(),
         slug,
         name: d.name,
-        description: `Food-grade ${d.name} (${d.material}, ${d.size}).`,
+        description:
+          d.description?.trim() || `Food-grade ${d.name} (${d.material}, ${d.size}).`,
         imageUrl: d.image,
         material: d.material,
         size: d.size,

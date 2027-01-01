@@ -3,6 +3,7 @@ import { z } from "zod";
 import { OrderStatus, PaymentStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { isDatabaseConfigured } from "@/lib/db-status";
+import { requireAuthorizedOwner } from "@/lib/auth/owner";
 
 const updateOrderSchema = z.object({
   status: z
@@ -22,6 +23,9 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { errorResponse } = await requireAuthorizedOwner();
+  if (errorResponse) return errorResponse;
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
       { error: "Database not configured" },

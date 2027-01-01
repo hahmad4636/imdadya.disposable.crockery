@@ -2,11 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { isDatabaseConfigured } from "@/lib/db-status";
+import { requireAuthorizedOwner } from "@/lib/auth/owner";
 
 const updateProductSchema = z.object({
   name: z.string().min(2).max(160).optional(),
+  description: z.string().max(1000).optional(),
+  image: z.string().min(1).optional(),
+  category: z.string().min(2).optional(),
+  material: z.string().min(1).optional(),
+  size: z.string().min(1).optional(),
   retailPrice: z.number().int().positive().optional(),
+  retailUnit: z.string().min(1).optional(),
   wholesalePrice: z.number().int().positive().optional(),
+  wholesaleUnit: z.string().min(1).optional(),
   stockQty: z.number().int().min(0).optional(),
   stockDelta: z.number().int().optional(),
   stockReason: z.string().optional(),
@@ -17,6 +25,9 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { errorResponse } = await requireAuthorizedOwner();
+  if (errorResponse) return errorResponse;
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
       { error: "Database not configured" },
@@ -53,8 +64,14 @@ export async function PATCH(
         where: { id },
         data: {
           ...(d.name !== undefined ? { name: d.name } : {}),
+          ...(d.description !== undefined ? { description: d.description } : {}),
+          ...(d.image !== undefined ? { imageUrl: d.image } : {}),
+          ...(d.material !== undefined ? { material: d.material } : {}),
+          ...(d.size !== undefined ? { size: d.size } : {}),
           ...(d.retailPrice !== undefined ? { retailPrice: d.retailPrice } : {}),
+          ...(d.retailUnit !== undefined ? { retailUnit: d.retailUnit } : {}),
           ...(d.wholesalePrice !== undefined ? { wholesalePrice: d.wholesalePrice } : {}),
+          ...(d.wholesaleUnit !== undefined ? { wholesaleUnit: d.wholesaleUnit } : {}),
           ...(d.isActive !== undefined ? { isActive: d.isActive } : {}),
           stockQty: nextQty,
         },
@@ -106,6 +123,9 @@ export async function DELETE(
   _req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const { errorResponse } = await requireAuthorizedOwner();
+  if (errorResponse) return errorResponse;
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
       { error: "Database not configured" },

@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isDatabaseConfigured } from "@/lib/db-status";
+import { requireAuthorizedOwner } from "@/lib/auth/owner";
 import { SEED_CUSTOMERS } from "@/data/seed";
 
 export async function GET() {
+  const { errorResponse } = await requireAuthorizedOwner();
+  if (errorResponse) return errorResponse;
+
   if (!isDatabaseConfigured()) {
     return NextResponse.json({ mode: "demo", customers: SEED_CUSTOMERS });
   }

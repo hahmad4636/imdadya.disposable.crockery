@@ -132,9 +132,8 @@ function ProductDetailContent() {
                 {product.name}
               </h1>
               <p className="text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-                Commercial food-grade {product.name.toLowerCase()} made from{" "}
-                {product.material.toLowerCase()}. Hygienically sealed and ideal for
-                restaurants, catering halls, offices, and home events across Pakistan.
+                {product.description ||
+                  `Commercial food-grade ${product.name.toLowerCase()} made from ${product.material.toLowerCase()}. Hygienically sealed and ideal for restaurants, catering halls, offices, and home events across Pakistan.`}
               </p>
             </div>
 

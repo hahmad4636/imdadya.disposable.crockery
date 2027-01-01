@@ -6,13 +6,11 @@ import { useRouter } from "next/navigation";
 import {
   Search,
   ShoppingCart,
-  User,
   Menu,
   X,
   Phone,
   MessageCircle,
   Package,
-  ShieldCheck,
 } from "lucide-react";
 import { useStore } from "@/components/StoreProvider";
 import {
@@ -25,14 +23,11 @@ import {
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "My Orders", href: "/dashboard" },
-  { label: "Admin", href: "/admin" },
 ];
 
 export default function SiteHeader() {
   const router = useRouter();
-  const { cartCount, searchQuery, setSearchQuery, setCartOpen, currentUser } =
-    useStore();
+  const { cartCount, searchQuery, setSearchQuery, setCartOpen } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -113,22 +108,25 @@ export default function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-primary-container/40 transition-colors inline-flex items-center gap-1.5"
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-on-surface-variant hover:text-primary hover:bg-primary-container/40 transition-colors"
             >
-              {link.label === "Admin" && <ShieldCheck className="w-3.5 h-3.5 text-secondary" />}
               {link.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href={currentUser ? (currentUser.role === "admin" ? "/admin" : "/dashboard") : "/auth"}
-            className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-outline-variant text-sm font-semibold text-on-surface hover:border-primary hover:text-primary hover:bg-primary-container/30 transition-colors"
+          <a
+            href={buildWhatsAppLink(
+              "Assalam-o-Alaikum Imdadiya Center! I would like to order disposable crockery."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-whatsapp text-sm font-semibold text-whatsapp hover:bg-primary-container/30 transition-colors"
           >
-            <User className="w-4 h-4" />
-            <span>{currentUser ? currentUser.name.split(" ")[0] : "Login"}</span>
-          </Link>
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp</span>
+          </a>
 
           <button
             type="button"
@@ -169,13 +167,17 @@ export default function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href={currentUser ? "/dashboard" : "/auth"}
+            <a
+              href={buildWhatsAppLink(
+                "Assalam-o-Alaikum Imdadiya Center! I would like to order disposable crockery."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-primary hover:bg-primary-container/40 transition-colors"
+              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-whatsapp hover:bg-primary-container/40 transition-colors"
             >
-              {currentUser ? `Account (${currentUser.name})` : "Login / Sign Up"}
-            </Link>
+              Order on WhatsApp
+            </a>
           </nav>
         </div>
       )}
