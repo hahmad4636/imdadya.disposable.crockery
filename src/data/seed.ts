@@ -57,7 +57,7 @@ export const SEED_CUSTOMERS: StoreUser[] = [
     id: "admin-imdadiya",
     name: "Imdadiya Admin",
     email: "admin@imdadiyacenter.pk",
-    phone: "+92 300 1234567",
+    phone: "+92 331 4915312",
     businessName: "Imdadiya Center Disposable Crockery",
     city: "Lahore",
     address: "Main Wholesale Market, Lahore",

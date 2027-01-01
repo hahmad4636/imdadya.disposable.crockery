@@ -146,7 +146,7 @@ export default function CheckoutPage() {
                     required
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="+92 300 1234567"
+                    placeholder="+92 331 4915312"
                     className="w-full h-10 px-3 rounded-lg bg-surface-low border border-outline-variant text-sm font-mono-tabular focus:outline-none focus:border-primary"
                   />
                 </div>

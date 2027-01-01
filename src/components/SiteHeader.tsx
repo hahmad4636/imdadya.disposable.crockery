@@ -11,6 +11,7 @@ import {
   Phone,
   MessageCircle,
   Package,
+  Lock,
 } from "lucide-react";
 import { useStore } from "@/components/StoreProvider";
 import {
@@ -116,13 +117,21 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          <Link
+            href="/admin/login"
+            className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-outline-variant text-xs sm:text-sm font-semibold text-on-surface-variant hover:border-primary hover:text-primary hover:bg-primary-container/30 transition-colors"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            <span>Owner Login</span>
+          </Link>
+
           <a
             href={buildWhatsAppLink(
               "Assalam-o-Alaikum Imdadiya Center! I would like to order disposable crockery."
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-whatsapp text-sm font-semibold text-whatsapp hover:bg-primary-container/30 transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-whatsapp text-sm font-semibold text-whatsapp hover:bg-primary-container/30 transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>WhatsApp</span>
@@ -178,6 +187,14 @@ export default function SiteHeader() {
             >
               Order on WhatsApp
             </a>
+            <Link
+              href="/admin/login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3 py-2.5 rounded-lg text-sm font-semibold text-on-surface-variant hover:bg-primary-container/40 hover:text-primary transition-colors inline-flex items-center gap-2 border-t border-outline-variant mt-1 pt-3"
+            >
+              <Lock className="w-4 h-4" />
+              <span>Owner Login</span>
+            </Link>
           </nav>
         </div>
       )}
